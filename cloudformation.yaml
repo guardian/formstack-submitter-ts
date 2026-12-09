@@ -21,9 +21,6 @@ Parameters:
     Description: Bucket to copy files to
     Type: String
     Default: content-api-dist
-  ApiToken:
-    Description: Token used for Formstack authentication
-    Type: String
   FormStackUrl:
     Description: URL for the Formstack API
     Type: String
@@ -42,10 +39,14 @@ Resources:
       Environment:
         Variables:
           Stage: !Ref Stage
-          API_TOKEN: !Ref ApiToken
+          API_TOKEN_PARAM: !Sub /${Stage}/${Stack}/${App}/formstack-api-token
           FORMSTACK_URL: !Ref FormStackUrl
       CodeUri:
         Bucket: !Ref DeployBucket
         Key: !Sub ${Stack}/${Stage}/${App}/${App}.zip
       Policies:
         - AWSLambdaBasicExecutionRole
+        - Statement:
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${Stage}/${Stack}/${App}/formstack-api-token
