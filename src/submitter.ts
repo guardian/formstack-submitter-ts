@@ -18,7 +18,7 @@ const fetchApiToken = async (): Promise<string> => {
   );
   const token = res.Parameter?.Value;
   if (!token) {
-    throw new Error(`SSM parameter ${paramName} has no value`);
+    throw new Error("Formstack API token SSM parameter has no value");
   }
   return token;
 };
